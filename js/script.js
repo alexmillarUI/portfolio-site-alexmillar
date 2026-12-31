@@ -53,7 +53,7 @@ jQuery(function ($) {
     ];
 
     var animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var duration = animate ? 160 : 0;
+    var duration = animate ? 400 : 0;
     var options = {
         baseOffset: 0,
         segmentShowStroke: false,
@@ -82,8 +82,8 @@ jQuery(function ($) {
     function showSkill(index) {
         label.text(skills[index].title);
         summary.show();
-        highlights.stop(true, true).not(":eq(" + index + ")").hide();
-        highlights.eq(index).fadeIn(duration);
+        highlights.not(":eq(" + index + ")").stop(true).fadeOut(duration);
+        highlights.eq(index).stop(true).fadeIn(duration);
     }
 
     slices.each(function (index) {
@@ -95,7 +95,7 @@ jQuery(function ($) {
 .on("mouseleave", function () {
     if (window.matchMedia("(hover: hover)").matches) {
         summary.hide();
-        highlights.stop(true, true).fadeOut(200);
+        highlights.stop(true, true).fadeOut(duration);
     }
 });
     });
