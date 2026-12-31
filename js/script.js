@@ -89,9 +89,15 @@ jQuery(function ($) {
     slices.each(function (index) {
         $(this).attr({ role: "img", "aria-label": skills[index].title })
     .css("cursor", "pointer")
-    .on("mouseenter click", function () {
-        showSkill(index);
-    });
+    .on("mouseenter focus click", function () {
+    showSkill(index);
+})
+.on("mouseleave", function () {
+    if (window.matchMedia("(hover: hover)").matches) {
+        summary.hide();
+        highlights.stop(true, true).fadeOut(200);
+    }
+});
     });
     showSkill(0);
 });
