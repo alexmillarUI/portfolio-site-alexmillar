@@ -17,76 +17,81 @@ $(".rotate").click(function() {
 });
 
 $(window).on('load', function() {
-    AOS.refresh();
-  });
-  
+  AOS.refresh();
+});
 
-jQuery(function(){
-  
-    var firstSelected = 0;
-    
-    var seed = [
-        { title: "Organisation", value:  20, color: "#FF8D19" },
-        { title: "Visual Design", value:  15, color: "#5F9BAB" },
-        { title: "HTML", value : 5,  color: "#011E39" },
-        { title: "Empathy", value:  20, color: "#FF8D19" },
-        { title: "User-Research & Testing", value:  10, color: "#5F9BAB" },
-        { title: "Communication", value:  20, color: "#FF8D19" },
-        { title: "Figma", value : 15, color: "#011E39" },
-        { title: "Protoyping", value : 10, color: "#5F9BAB" },
-        { title: "Problem Solving", value : 20, color: "#FF8D19" },
-        { title: "CSS", value : 5,  color: "#011E39" },
-        { title: "Wireframing", value : 10, color: "#5F9BAB" },
+jQuery(function ($) {
+    var chart = $("#doughnutChart");
+    var ring = $("#doughnutBg");
+    if (!chart.length || !ring.length) return;
 
-      ];
+    var professional = "#FF8D19";
+    var practical = "#5F9BAB";
+    var technical = "#011E39";
 
-    var seed2 = [
-        { value : 20,  color: "#FF8D19" },
-        { value : 15, color: "#5F9BAB" },
-        { value:  5, color: "#011E39" },
-        { value:  20, color: "#FF8D19" },
-        { value : 10, color: "#5F9BAB" },
-        { value : 20, color: "#FF8D19" },
-        { value : 15, color: "#011E39" },
-        { value : 10, color: "#5F9BAB" },
-        { value : 20, color: "#FF8D19" },
-        { value:  5, color: "#011E39" },
-        { value : 10, color: "#5F9BAB" },
-      ];
-      
-    var chartOptions = {
+    // Values set relative slice sizes. They aren't percentage scores.
+    var skills = [
+        { title: "Organisation",          value: 20, color: professional },
+        { title: "Quality Assurance",     value: 17, color: practical },
+        { title: "QGIS",                  value:  8, color: technical },
+
+        { title: "Communication",         value: 18, color: professional },
+        { title: "Data Analysis",         value: 10, color: practical },
+        { title: "Python",                value:  5, color: technical },
+
+        { title: "Problem Solving",       value: 20, color: professional },
+        { title: "Video Editing",         value: 12, color: practical },
+        { title: "DaVinci Resolve",       value: 12, color: technical },
+
+        { title: "Attention to Detail",   value: 20, color: professional },
+        { title: "Workflow Coordination", value: 18, color: practical },
+        { title: "HTML & CSS",            value: 13, color: technical },
+
+        { title: "Team Leadership",       value: 16, color: professional },
+        { title: "Data Management",       value: 14, color: practical },
+        { title: "Figma",                 value: 15, color: technical }
+    ];
+
+    var animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var duration = animate ? 160 : 0;
+    var options = {
         baseOffset: 0,
-        segmentShowStroke : false,
-        segmentStrokeColor : 'transparent',
-        baseColor: 'transparent',
-        percentageInnerCutout : 60,        
-        onPathEnter: function (e, data) {
-            var order = $(this).data().order;
-            $('#doughnutChart .doughnutSummaryTitle').html(data[order].title);
-            $('#doughnutChart .doughnutSummary').show();
-            $('#doughnutBg g').find('path').fadeOut(300);
-            $('#doughnutBg g').find('path:eq('+(order)+')').fadeIn(500)            
-        },
-        onPathLeave: function (e, data) {
-            $('#doughnutBg g').find('path').fadeOut(300);
-            $('#doughnutChart .doughnutSummary').hide();
-        },
-        afterDrawed : function () {
-            $('#doughnutChart .doughnutSummaryTitle').html(seed[firstSelected].title);           
-            $('#doughnutChart .doughnutSummary').css({width: '160px', height: '60px', marginLeft: '-80px', marginTop: '-30px'});
-            $('#doughnutChart .doughnutSummary').show();
-            $('#doughnutBg g').find('path:eq('+firstSelected+')').fadeIn(500);
-        }
-    } ;
- 
-    var chartOptions2 = {
-        baseOffset: 0,
-        segmentStrokeColor : 'transparent',        
-        segmentShowStroke : false,
-        percentageInnerCutout : 95
-    } ;
+        segmentShowStroke: false,
+        segmentStrokeColor: "transparent",
+        baseColor: "transparent",
+        showTip: false,
+        animation: animate
+    };
 
-    jQuery("#doughnutChart").drawDoughnutChart(seed, chartOptions);
-    jQuery("#doughnutBg").drawDoughnutChart(seed2, chartOptions2);
+    // Both layers use the same list so the outer highlight follows each slice.
+    ring.attr("aria-hidden", "true").css("pointer-events", "none");
+    ring.drawDoughnutChart(skills, $.extend({}, options, { percentageInnerCutout: 95 }));
+    chart.drawDoughnutChart(skills, $.extend({}, options, { percentageInnerCutout: 60 }));
 
+    var slices = chart.find("path[data-order]");
+    var highlights = ring.find("path[data-order]");
+    var summary = chart.find(".doughnutSummary");
+    var label = chart.find(".doughnutSummaryTitle");
+    summary.css({
+        width: "52%", height: "auto", margin: 0,
+        transform: "translate(-50%, -50%)", pointerEvents: "none"
+    });
+    label.css({ position: "static", margin: 0, lineHeight: 1.3, fontSize: "" });
+    chart.find(".doughnutSummaryNumber").hide();
+
+    function showSkill(index) {
+        label.text(skills[index].title);
+        summary.show();
+        highlights.stop(true, true).not(":eq(" + index + ")").hide();
+        highlights.eq(index).fadeIn(duration);
+    }
+
+    slices.each(function (index) {
+        $(this).attr({ tabindex: 0, role: "img", "aria-label": skills[index].title })
+            .css("cursor", "pointer")
+            .on("mouseenter focus click", function () {
+                showSkill(index);
+            });
+    });
+    showSkill(0);
 });

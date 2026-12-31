@@ -1,0 +1,114 @@
+/* Shared by the UI and GIS galleries. Captions stay visible on touchscreens. */
+#workscroll { scroll-margin-top: 94px; }
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(20px, 3vw, 30px);
+  background: #011e39;
+  color: white;
+  text-align: center;
+  box-shadow: 0 3px 6px #011e3914, 0 9px 22px #011e391a;
+  transition: transform .36s cubic-bezier(.2,.7,.2,1), box-shadow .36s ease;
+}
+.project-card:focus-visible {
+  outline: 4px solid #ff8d19;
+  outline-offset: 5px;
+}
+.project-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  background: #011e39;
+  transition: filter .38s ease, transform .5s ease;
+}
+.project-art img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.project-map img { opacity: .47; }
+.map-title {
+  position: relative;
+  padding: .25em .5em;
+  font-size: clamp(1.45rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 12px #011e39;
+}
+.map-title small {
+  display: block;
+  font-size: .38em;
+  letter-spacing: .16em;
+  margin-bottom: .65em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.map-credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 10px;
+  padding: 2px 14px 3px 8px;
+  background: #011e39d9;
+  border-radius: 6px 0 0;
+}
+.project-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.7vw, 24px);
+  padding: clamp(22px, 5vw, 62px) 8%;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.55;
+}
+.project-copy strong {
+  font-size: clamp(1.45rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.project-copy > span { max-width: 39ch; }
+.project-link {
+  color: #ffb454;
+  font-size: .92em;
+  font-weight: 600;
+  border-bottom: 2px solid currentColor;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
+  .project-art, .project-copy { grid-area: 1 / 1; }
+  .project-art { align-self: stretch; min-height: 100%; }
+  .project-copy {
+    opacity: 0;
+    background: radial-gradient(ellipse, #011e39eb, #011e39ad);
+    transition: opacity .3s ease;
+  }
+  .project-copy > * {
+    transform: translateY(10px);
+    transition: transform .35s ease;
+  }
+  .project-card:is(:hover, :focus-visible) {
+    transform: translateY(-6px);
+    box-shadow:
+    0 8px 16px rgba(1, 30, 57, 0.25),
+    0 28px 50px -8px rgba(1, 30, 57, 0.50);
+  }
+  .project-card:is(:hover, :focus-visible) .project-art {
+    filter: blur(7px);
+    transform: scale(1.06);
+  }
+  .project-card:is(:hover, :focus-visible) .project-copy { opacity: 1; }
+  .project-card:is(:hover, :focus-visible) .project-copy > * { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-card * { transition: none; transform: none !important; }
+}

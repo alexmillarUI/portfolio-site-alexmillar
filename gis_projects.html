@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Alex Millar">
+    <title>Alex Millar | GIS Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+    <script src="https://kit.fontawesome.com/6eb0f95d79.js" crossorigin="anonymous"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script data-require="jquery@*" data-semver="2.1.3" src="https://code.jquery.com/jquery-2.1.3.min.js"></script>
+    <link href="styles.css" rel="stylesheet" />
+    <link href="project-cards.css" rel="stylesheet" />
+    <script src="js/jquery.drawDoughnutChart.js"></script>
+    <script src="js/script.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header">
+            <div class="navtoggle" id="myNavtoggle">
+            <a href="index.html"><img src="img/logo.svg" class="logo" alt="Alex Millar"></a>
+            <nav>
+             <ul class="navigation">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="ui_projects.html">UI Projects</a></li>
+              <li><a href="gis_projects.html">GIS Projects</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a onclick="menuToggle()" href="#contact">Contact</a></li>
+              <li><a href="javascript:void(0);" class="icon" onclick="menuToggle()"><i class="fas fa-bars rotate"></i></a></li>
+             </ul>
+            </nav>
+            </div>
+        </div>
+    </header>
+    <main class="projectsbackground">
+        <div id="work">
+            <div class="container">
+                <div class="title" data-aos="fade-in" data-aos-duration="1000"><h1>My <span class="orangeword">GIS projects.</span></h1></div>
+                <div class="centralbutton" data-aos="fade-in" data-aos-duration="1000"><a href="#workscroll" class="button">View my work</a></div>
+                <div class="mywork" id="workscroll">
+                    <a class="project-card" href="gis/earthquakes.pdf">
+                        <span class="project-art project-map" aria-hidden="true">
+                            <img src="gis/earthquakes.webp" alt="">
+                            <span class="map-title"><small>Southwest Pacific</small>Earthquakes</span>
+                            <span class="map-credit">© OpenStreetMap contributors</span>
+                        </span>
+                        <span class="project-copy">
+                            <strong>Southwest Pacific earthquakes</strong>
+                            <span>Where did earthquakes cluster in 2025? A QGIS map of 544 earthquakes of magnitude 4.5 or higher shows the pattern across the region.</span>
+                            <span class="project-link">View study (PDF) <span aria-hidden="true">↗</span></span>
+                        </span>
+                    </a>
+                </div>
+                <div class="mywork">
+                    <a class="project-card" href="gis/hobart-rainfall.pdf">
+                        <span class="project-art project-map" aria-hidden="true">
+                            <img src="gis/hobart.webp" alt="">
+                            <span class="map-title"><small>Hobart</small>Rainfall</span>
+                        </span>
+                        <span class="project-copy">
+                            <strong>Hobart rainfall</strong>
+                            <span>Which of seven weather stations best matched Hobart’s rainfall in 2025? This AI-assisted study compares monthly readings across southern Tasmania.</span>
+                            <span class="project-link">View study (PDF) <span aria-hidden="true">↗</span></span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer id="contact">
+        <div class="container">
+            <h2>Get in touch.</h2>
+            <p>
+               Hobart, TAS
+            </p>
+            <br>
+            <div class="icons">
+                <a href="mailto:alexmillar@outlook.com" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <g clip-path="url(#clip0_301_1427)">
+                          <path d="M19.9785 39.7354C30.8905 39.7354 39.7363 30.8895 39.7363 19.9775C39.7363 9.0656 30.8905 0.219727 19.9785 0.219727C9.06658 0.219727 0.220703 9.0656 0.220703 19.9775C0.220703 30.8895 9.06658 39.7354 19.9785 39.7354Z" fill="#EB7600"/>
+                          <path d="M29.2965 11H10.703C9.21014 11 8 12.2388 8 13.7669V26.233C8 27.7612 9.21014 29 10.703 29H29.297C30.7899 29 32 27.7612 32 26.233V13.7669C31.9995 12.2393 30.7894 11 29.2965 11ZM28.715 26.0653C28.5748 26.2141 28.3881 26.289 28.2014 26.289C28.0237 26.289 27.8455 26.2209 27.7072 26.0852L23.232 21.6763L22.5873 22.4005C21.925 23.1436 20.9823 23.5697 19.9998 23.5697C19.0172 23.5697 18.0741 23.1436 17.4122 22.4005L16.777 21.687L12.4904 26.0755C12.3517 26.218 12.1687 26.289 11.9863 26.289C11.8039 26.289 11.6214 26.218 11.4822 26.0755C11.2038 25.7905 11.2038 25.3289 11.4822 25.0439L15.8153 20.6077L11.2717 15.5033C11.0066 15.2056 11.0275 14.7441 11.3183 14.4727C11.6095 14.2013 12.0604 14.2227 12.3251 14.5203L18.4656 21.417C18.8637 21.8645 19.4087 22.1106 19.9998 22.1106C20.5908 22.1106 21.1363 21.8645 21.5339 21.417L22.6847 20.1248L27.6745 14.5208C27.9401 14.2232 28.3905 14.2022 28.6812 14.4732C28.972 14.7445 28.9929 15.2056 28.7278 15.5038L24.1923 20.598L28.695 25.0342C28.9787 25.3133 28.9877 25.7749 28.715 26.0653Z" fill="white"/>
+                        </g>
+                        <defs>
+                          <clippath id="clip0_301_1427">
+                            <rect width="40" height="40" fill="white"/>
+                          </clippath>
+                        </defs>
+                      </svg>
+                </a>
+                <a href="https://wa.me/+447776673632" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <g clip-path="url(#clip0_301_1431)">
+                          <path d="M19.9785 39.7354C30.8905 39.7354 39.7363 30.8895 39.7363 19.9775C39.7363 9.0656 30.8905 0.219727 19.9785 0.219727C9.06658 0.219727 0.220703 9.0656 0.220703 19.9775C0.220703 30.8895 9.06658 39.7354 19.9785 39.7354Z" fill="#4BAE4F"/>
+                          <path d="M10.1477 30.7345C9.91632 30.7345 9.69064 30.6428 9.52336 30.4737C9.30295 30.2507 9.21777 29.9271 9.30076 29.6241L10.5956 24.8954C9.78021 23.3596 9.35125 21.6358 9.35169 19.8875C9.35388 14.0058 14.1401 9.22046 20.0205 9.22046C22.8735 9.22134 25.554 10.3326 27.5675 12.3492C29.5815 14.3654 30.6897 17.0459 30.6888 19.8963C30.6866 25.7788 25.9008 30.5646 20.02 30.5646C18.356 30.5642 16.7091 30.173 15.2316 29.4305L10.3703 30.7055C10.297 30.7253 10.2219 30.7345 10.1477 30.7345ZM15.3379 27.6167C15.4836 27.6167 15.6285 27.6532 15.7585 27.7239C17.0586 28.433 18.5307 28.8079 20.017 28.8084C24.9331 28.8084 28.9308 24.8103 28.933 19.8954C28.9339 17.5139 28.0079 15.2747 26.3254 13.5904C24.6429 11.9058 22.4037 10.9776 20.0205 10.9767C15.1082 10.9767 11.1106 14.9744 11.1084 19.8888C11.1079 21.4541 11.5193 22.9952 12.2978 24.344C12.415 24.5473 12.4458 24.7887 12.3843 25.0149L11.3968 28.6209L15.1157 27.6453C15.1881 27.6264 15.2632 27.6167 15.3379 27.6167Z" fill="white"/>
+                          <path d="M16.1907 20.0855C16.0656 19.9186 15.1699 18.7296 15.1699 17.4989C15.1699 16.2682 15.8158 15.6632 16.045 15.413C16.2742 15.1627 16.5451 15.1003 16.7119 15.1003C16.8788 15.1003 17.0456 15.1021 17.1914 15.1091C17.345 15.117 17.551 15.0507 17.7538 15.5385C17.9624 16.0391 18.462 17.2702 18.5248 17.3953C18.5876 17.5205 18.6289 17.6662 18.5459 17.8335C18.4625 18.0004 18.4207 18.1044 18.296 18.2506C18.1709 18.3968 18.0335 18.5768 17.9206 18.6888C17.7955 18.8135 17.6651 18.9487 17.8109 19.199C17.9567 19.4493 18.4585 20.2681 19.2018 20.9315C20.1568 21.7838 20.9625 22.0476 21.2127 22.1728C21.4626 22.2979 21.6088 22.2773 21.7545 22.11C21.9003 21.9431 22.3798 21.3798 22.5466 21.1295C22.7135 20.8793 22.8799 20.921 23.1091 21.0044C23.3382 21.0878 24.5676 21.6929 24.8174 21.818C25.0673 21.9431 25.2341 22.0059 25.2969 22.11C25.3597 22.2145 25.3597 22.715 25.1511 23.299C24.9426 23.8829 23.9437 24.4164 23.4634 24.4879C23.0327 24.5525 22.4873 24.5793 21.8885 24.3887C21.5254 24.2737 21.0595 24.1196 20.4628 23.8618C17.954 22.7782 16.3163 20.2523 16.1907 20.0855Z" fill="white"/>
+                        </g>
+                        <defs>
+                          <clippath id="clip0_301_1431">
+                            <rect width="40" height="40" fill="white"/>
+                          </clippath>
+                        </defs>
+                      </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/alexjmillar/" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <g clip-path="url(#clip0_301_1442)">
+                          <path d="M19.9785 0.219727C9.06649 0.219727 0.220703 9.06552 0.220703 19.9775C0.220703 30.8896 9.06649 39.7354 19.9785 39.7354C30.8905 39.7354 39.7363 30.8896 39.7363 19.9775C39.7363 9.06552 30.8905 0.219727 19.9785 0.219727Z" fill="#006699"/>
+                          <path d="M13.9144 16.2981H9.36133V30.9364H13.9144V16.2981Z" fill="white"/>
+                          <path d="M11.6385 14.2969C10.1808 14.2969 9.00195 13.115 9.00195 11.6595C9.00195 10.2027 10.1808 9.02026 11.6385 9.02026C13.0931 9.02026 14.2751 10.2022 14.2751 11.6595C14.2751 13.115 13.0927 14.2969 11.6385 14.2969Z" fill="white"/>
+                          <path d="M30.9554 30.9349H26.4081V23.8164C26.4081 22.1185 26.3787 19.9351 24.0437 19.9351C21.6763 19.9351 21.3149 21.7857 21.3149 23.6943V30.9349H16.7676V16.297H21.1314V18.2987H21.1933C21.8006 17.1475 23.285 15.9343 25.4979 15.9343C30.105 15.9343 30.9554 18.9652 30.9554 22.9066V30.9349Z" fill="white"/>
+                        </g>
+                        <defs>
+                          <clippath id="clip0_301_1442">
+                            <rect width="40" height="40" fill="white"/>
+                          </clippath>
+                        </defs>
+                      </svg>
+                </a>
+            </div>
+            <p>
+                © Alex Millar 2024
+            </p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script> AOS.init(); </script>
+
+</body>
+</html>
