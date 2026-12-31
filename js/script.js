@@ -87,11 +87,11 @@ jQuery(function ($) {
     }
 
     slices.each(function (index) {
-        $(this).attr({ tabindex: 0, role: "img", "aria-label": skills[index].title })
-            .css("cursor", "pointer")
-            .on("mouseenter focus click", function () {
-                showSkill(index);
-            });
+        $(this).attr({ role: "img", "aria-label": skills[index].title })
+    .css("cursor", "pointer")
+    .on("mouseenter click", function () {
+        showSkill(index);
+    });
     });
     showSkill(0);
 });
